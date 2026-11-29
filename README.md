@@ -16,7 +16,10 @@
   <a href="#install"><strong>Install in 30 seconds</strong></a> ·
   <a href="#live-dashboard">Live dashboard</a> ·
   <a href="#how-it-works-in-30-seconds">How it works</a> ·
+  <a href="https://kosmotech-org.github.io/fleet/">Blog &amp; Guide</a> ·
+  <a href="docs/use-cases.md">Use cases</a> ·
   <a href="#how-fleet-compares">Compare</a> ·
+  <a href="#faq">FAQ</a> ·
   <a href="references/case-study.md">Case study</a>
 </p>
 
@@ -86,10 +89,21 @@ Restart your AI apps (or open a new session) so they pick up the skill.
 
 ### Every project
 
-1. Open your project in your leader AI and say: *"use multi-laptop-orchestrator: build X, I have 3 laptops (or: Claude Code + Codex + Antigravity on this laptop)"*.
+1. Open your project in your leader AI and paste one of the prompts below.
 2. Answer the intake questions (goal, metric, deadline, machines, hard rules). The leader runs `fleet init`, `fleet join`, and `fleet invite`.
 3. Paste each invite into your other AIs or laptops. Same-laptop agents run immediately; teammates on other machines install once or use `--private` (plain files, zero installs).
-4. Open **Fleet Dashboard** (`fleet ui` or the Desktop shortcut) to watch live, answer **Needs you** items, and turn on **Alerts**.
+4. Open **Fleet Dashboard** (`fleet ui` or the Desktop shortcut) to watch live, answer **Needs you** items, invite more machines, and turn on **Alerts**.
+
+#### Three copy-pasteable starter prompts
+
+- **Stretch usage limits across tools on one laptop:**
+  > *"Use multi-laptop-orchestrator: finish the auth refactor and integration tests. I have Claude Code (tight weekly limit, resets 18:00) and Codex on this laptop. Keep heavy edits on Codex and use Claude Code as leader + reviewer."*
+- **Pair a laptop with an RTX GPU or cloud box:**
+  > *"Use multi-laptop-orchestrator: push our benchmark score above 85% by 11 PM. I have this laptop (leader + independent auditor) and an RTX desktop (`gpu`). Split training runs and verify every checkpoint on held-out seeds."*
+- **Coordinate teammates with zero servers:**
+  > *"Use multi-laptop-orchestrator: build the v1 checkout flow across 3 teammates' laptops over our git repo. Use private mode for our designer's machine so they don't need to install anything."*
+
+More workflows and a manual-vs-Fleet breakdown: [`docs/use-cases.md`](docs/use-cases.md).
 
 ---
 
@@ -178,13 +192,27 @@ Self-test: `python tests/test_fleet.py` runs end-to-end across git transport, fo
 
 ---
 
+## FAQ
+
+- **How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops?** Install once (`npx skills add kosmotech-org/fleet`), start a board in your leader AI (`fleet init`), and paste each `fleet invite <name>` prompt into the other agents.
+- **Does Fleet need a server or cloud database?** No. State lives in plain append-only `fleet/log/<name>.md` files inside your git repo or synced folder (OneDrive, Dropbox, Google Drive, Syncthing).
+- **What happens when an agent nears its usage limit?** It logs `fleet limit "<% used>, resets <time>"` with its commit and next step; the leader shifts heavy tasks to another machine and the dashboard flags a one-click handover.
+- **How does Fleet prevent hallucinated passes or self-approved code?** A second model plays devil's advocate, quorum votes reject bare `+1` and self-votes, `fleet verify` catches tampered logs or rule drift, and `fleet final` blocks closing until checks settle.
+- **Can I use Fleet at work or with my company?** Yes. `FSL-1.1-MIT` allows personal, research, and internal company use — everything except selling Fleet itself as a competing product or service.
+
+Full Q&A (same-laptop + remote mixing, private mode, synced folders, localhost security): [`docs/faq.md`](docs/faq.md) · LLM index: [`llms.txt`](llms.txt).
+
+---
+
 ## What's inside
 
 | Path | What |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Leader and Member operating protocol (intake, planning, run loop, votes, gates, wrap-up) |
 | [`fleet.py`](fleet.py) | CLI, board engine, tamper verifier, and localhost dashboard server (stdlib only) |
-| [`ui/`](ui) | Ward-board dashboard: Needs you, status lanes, Connections map, History replay, Settings |
+| [`ui/`](ui) | Ward-board dashboard: Needs you, status lanes, Connections map, History replay, Settings, Invite drawer |
+| [`docs/`](docs) | Hero & architecture SVGs, live dashboard `demo.gif`, `social-preview.png`, [`use-cases.md`](docs/use-cases.md), [`faq.md`](docs/faq.md) |
+| [`llms.txt`](llms.txt) | Machine-readable index for AI assistants and search engines |
 | [`references/`](references) | Intake questions (`intake.md`), protocol (`protocol.md`), capacity (`capacity.md`), quality gates (`quality-gates.md`), prior art (`research.md`), real run write-up (`case-study.md`) |
 | [`examples/hackathon-night/`](examples/hackathon-night) | Real 12-hour hackathon run as a replayable demo board |
 | [`templates/`](templates) | BRIEF, ROSTER, TASK, LEDGER, and member bootstrap templates |

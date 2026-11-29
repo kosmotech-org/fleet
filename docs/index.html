@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet: Coordinating Multiple AI Coding Agents Across Laptops With Zero Servers</title>
+  <meta name="description" content="How Fleet by Kosmotech coordinates Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops using one stdlib Python file, append-only git or folder logs, peer review, and a 0-token local dashboard.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://kosmotech-org.github.io/fleet/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fleet: Coordinating Multiple AI Coding Agents Across Laptops With Zero Servers">
+  <meta property="og:description" content="One stdlib Python file, plain git or synced-folder logs, devil's-advocate peer review, usage-limit handovers, and a 0-token localhost dashboard. Free even at work (FSL-1.1-MIT).">
+  <meta property="og:url" content="https://kosmotech-org.github.io/fleet/">
+  <meta property="og:image" content="https://kosmotech-org.github.io/fleet/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fleet: Coordinating Multiple AI Coding Agents Across Laptops With Zero Servers">
+  <meta name="twitter:description" content="Mix Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops with zero servers. Free even at work (FSL-1.1-MIT).">
+  <meta name="twitter:image" content="https://kosmotech-org.github.io/fleet/social-preview.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23243444' stroke='%23243444' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='5' cy='8' r='3'/%3E%3Ccircle cx='27' cy='8' r='3'/%3E%3Ccircle cx='16' cy='28' r='3'/%3E%3Cpath d='M16 16 5 8M16 16 27 8M16 16v12'/%3E%3C/g%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Fleet, by Kosmotech",
+        "alternateName": "multi-laptop-orchestrator",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "1.0.0",
+        "license": "https://github.com/kosmotech-org/fleet/blob/main/LICENSE",
+        "url": "https://github.com/kosmotech-org/fleet",
+        "description": "Zero-server coordination for Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops using one stdlib Python file, append-only git or synced-folder logs, peer review, and a 0-token localhost dashboard."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across multiple laptops?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Install the skill once with npx skills add kosmotech-org/fleet (or /plugin marketplace add kosmotech-org/fleet in Claude Code). Open your project in your leader AI, run fleet init, and paste each generated fleet invite prompt into the other agents or laptops."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Fleet require a cloud server or database?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Fleet uses plain append-only markdown logs (fleet/log/<name>.md) inside a git repository or synced folder such as OneDrive, Dropbox, Google Drive, or Syncthing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I keep working when Claude Code or Codex hits its usage limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each agent logs its reset window and remaining headroom via fleet limit. Heavy coding branches shift to a machine with headroom while the low-quota agent handles short review turns, and the local dashboard surfaces a handover prompt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Fleet stop AI agents from faking test results or self-approving bad code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A second model acts as devil's advocate on proposals, quorum votes reject bare +1 approvals and self-votes, fleet verify flags silent log edits or rule drift, and fleet final blocks closing until open challenges and blockers are resolved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Fleet at work or inside my company?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fleet is licensed under FSL-1.1-MIT (Fair Source). It is free for personal, research, and internal company use; only offering Fleet as a competing commercial product or hosted service is restricted. Every release converts to MIT after two years."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+  /* hallmark: ward-board-editorial | world: enamel-steel | palette: #e6e8e2/#f7f7f3/#243444/#1d5bbd | night: #0c1117/#141b23 */
+  :root {
+    --room: #e6e8e2;
+    --board: #f7f7f3;
+    --board-2: #efefe9;
+    --rail: #243444;
+    --rail-ink: #f4f5f1;
+    --rail-muted: #c2ccd6;
+    --rail-rule: rgba(255, 255, 255, 0.08);
+    --ink: #1b1f24;
+    --muted: #4b5561;
+    --rule: #c9ccc3;
+    --rule-strong: #9aa1a8;
+    --blue: #1d5bbd;
+    --green: #1b7f46;
+    --red: #c4372c;
+    --code-bg: #eceee8;
+    --radius: 4px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --room: #0c1117;
+      --board: #141b23;
+      --board-2: #1a232e;
+      --rail: #172b40;
+      --rail-ink: #eef2f5;
+      --rail-muted: #a6b6c6;
+      --ink: #e9eef3;
+      --muted: #a4b0bc;
+      --rule: #2a3542;
+      --rule-strong: #3d4a59;
+      --blue: #7fb0ff;
+      --green: #4fd08c;
+      --red: #ff7a6e;
+      --code-bg: #101720;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--room); overflow-x: clip; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font: 400 17px/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: var(--radius); }
+  .rail {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--rail); color: var(--rail-ink);
+    border-bottom: 1px solid var(--rail-rule);
+  }
+  .rail-in {
+    max-width: 980px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--rail-ink); text-decoration: none; font-weight: 700; font-size: 18px; }
+  .brand svg { width: 24px; height: 24px; fill: var(--rail-ink); stroke: var(--rail-ink); stroke-width: 1.6; flex: none; }
+  .brand span { color: var(--rail-muted); font-weight: 400; font-size: 14px; }
+  .nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+  .nav a { color: var(--rail-muted); text-decoration: none; font-weight: 600; }
+  .nav a:hover { color: var(--rail-ink); text-decoration: underline; }
+  .nav .cta {
+    background: var(--rail-ink); color: var(--rail);
+    padding: 4px 12px; border-radius: var(--radius); text-decoration: none;
+  }
+  .nav .cta:hover { opacity: 0.9; color: var(--rail); text-decoration: none; }
+  .nav .cta:active { transform: translateY(1px); }
+
+  main { max-width: 980px; margin: 28px auto 56px; padding: 0 20px; }
+  article {
+    background: var(--board);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 40px 48px 48px;
+  }
+  .meta {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    font: 600 13px/1.4 var(--mono); color: var(--muted); margin-bottom: 16px;
+  }
+  .pill {
+    display: inline-block; padding: 4px 8px; border-radius: var(--radius);
+    background: var(--board-2); border: 1px solid var(--rule); color: var(--ink);
+  }
+  h1 { margin: 0 0 16px; font-size: clamp(28px, 4vw, 38px); line-height: 1.18; letter-spacing: -0.02em; text-wrap: balance; }
+  .lead { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 28px; max-width: 68ch; }
+  h2 {
+    margin: 40px 0 16px; padding-top: 24px; border-top: 1px solid var(--rule);
+    font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance;
+  }
+  h3 { margin: 24px 0 8px; font-size: 18px; line-height: 1.3; }
+  p { margin: 0 0 16px; max-width: 72ch; }
+  ul, ol { margin: 0 0 20px; padding-left: 24px; max-width: 72ch; }
+  li { margin-bottom: 8px; }
+  pre {
+    margin: 16px 0 24px; padding: 16px 20px;
+    background: var(--code-bg); border: 1px solid var(--rule);
+    border-radius: var(--radius); overflow-x: auto;
+    font: 400 14px/1.55 var(--mono);
+  }
+  code {
+    background: var(--code-bg); padding: 0 4px; border-radius: var(--radius);
+    font: 400 0.9em var(--mono);
+  }
+  pre code { background: transparent; padding: 0; font-size: 100%; }
+  figure { margin: 24px 0; }
+  figure img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    background: var(--board-2);
+  }
+  figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+  th, td { border: 1px solid var(--rule); padding: 12px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--board-2); font-weight: 700; }
+  .prompt-grid { display: grid; gap: 16px; margin: 16px 0 24px; }
+  .prompt-card {
+    background: var(--board-2); color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius); padding: 16px 20px;
+  }
+  .prompt-card .label { font: 700 14px/1.3 var(--font); color: var(--blue); margin-bottom: 8px; }
+  .prompt-card p { margin: 0; font-size: 15px; color: var(--ink); }
+  .faq-item { border-top: 1px solid var(--rule); padding: 16px 0; }
+  .faq-item:last-child { border-bottom: 1px solid var(--rule); }
+  .faq-item h3 { margin: 0 0 8px; font-size: 17px; }
+  .faq-item p { margin: 0; font-size: 15px; color: var(--muted); }
+  footer {
+    max-width: 980px; margin: 0 auto 40px; padding: 0 20px;
+    font-size: 14px; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  @media (max-width: 680px) {
+    main { margin: 16px auto 40px; padding: 0 12px; }
+    article { padding: 24px 20px 32px; }
+  }
+  </style>
+</head>
+<body>
+  <header class="rail">
+    <div class="rail-in">
+      <a class="brand" href="https://github.com/kosmotech-org/fleet">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="5" cy="8" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="16" cy="28" r="3"/><path d="M16 16 5 8M16 16 27 8M16 16v12"/></svg>
+        Fleet <span>by Kosmotech</span>
+      </a>
+      <nav class="nav" aria-label="Article links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#compare">Compare</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/kosmotech-org/fleet/blob/main/llms.txt">llms.txt</a>
+        <a class="cta" href="https://github.com/kosmotech-org/fleet">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="meta">
+        <span class="pill">Release v1.0</span>
+        <span>FSL-1.1-MIT (free even at work)</span>
+        <span>Python 3.9+ · 0 dependencies</span>
+      </div>
+
+      <h1>Fleet: Coordinating Multiple AI Coding Agents Across Laptops With Zero Servers</h1>
+      <p class="lead">
+        A single stdlib Python file that lets Claude Code, Codex, Antigravity, Gemini CLI, and Cursor work together across laptops or GPU boxes using only a git repo or synced folder.
+      </p>
+
+      <pre><code># Install in 30 seconds (any skill-aware agent)
+npx skills add kosmotech-org/fleet
+
+# Claude Code plugin marketplace
+/plugin marketplace add kosmotech-org/fleet
+/plugin install fleet@kosmotech
+
+# Or replay a real 12-hour hackathon dashboard locally (0 AI tokens)
+git clone https://github.com/kosmotech-org/fleet &amp;&amp; cd fleet &amp;&amp; python start_fleet.py --demo</code></pre>
+
+      <p>
+        Most developers already have more than one coding agent or machine available: Claude Code on a primary laptop, Codex on a desktop with a GPU, Antigravity or Gemini CLI on a spare machine. Running them together on the same project usually turns into manual copy-paste between terminal windows, merge conflicts, lost context when an account hits its usage limit, and agents that quietly skip failing checks.
+      </p>
+      <p>
+        We built <strong>Fleet</strong> (skill name: <code>multi-laptop-orchestrator</code>) during an overnight hackathon across three laptops, three accounts, and four cloud boxes. Instead of hosting a control-plane server or cloud database, the repository or synced folder itself acts as the shared board.
+      </p>
+
+      <figure>
+        <img src="demo.gif" alt="Fleet local ward-board dashboard walking through Day Enamel board, machine drawer, Connections transit map, and Night Shift dark mode">
+        <figcaption>Live localhost dashboard at <code>http://127.0.0.1:8787</code> replaying <code>examples/hackathon-night</code>. Reads board files locally and burns zero AI tokens.</figcaption>
+      </figure>
+
+      <h2 id="how-it-works">How it works in 30 seconds</h2>
+      <figure>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="how-it-works-dark.svg">
+          <img src="how-it-works-light.svg" alt="Three-step Fleet architecture: leader initializes board, machines append to isolated logs, peer review and localhost dashboard verify work">
+        </picture>
+        <figcaption>Every machine writes only to its own append-only file (<code>fleet/log/&lt;name&gt;.md</code>), avoiding git merge conflicts and server infrastructure.</figcaption>
+      </figure>
+
+      <ol>
+        <li><strong>Leader captures the plan:</strong> your main AI asks for the goal, measurable "done" check, deadline, machines, and hard rules, then runs <code>fleet init</code> and generates copy-paste invites.</li>
+        <li><strong>Each machine joins its own log:</strong> paste each invite into another AI or laptop. Writers work in separate git worktrees and wait locally with <code>fleet watch --once</code> at zero idle token cost.</li>
+        <li><strong>Peer review and verification gate close:</strong> a second model challenges proposals, quorum votes reject bare "+1" and self-votes, <code>fleet verify</code> checks for tampered logs or rule drift, and <code>fleet final</code> blocks closing while issues stay open.</li>
+      </ol>
+
+      <h2>What Fleet handles day to day</h2>
+      <ul>
+        <li><strong>Usage-limit handovers:</strong> machines report remaining quota and reset windows via <code>fleet limit</code>. Heavy implementation shifts to a tool with headroom while tight-limit accounts stay on short reviews.</li>
+        <li><strong>Same-laptop plus remote machines:</strong> mix multiple agents on one laptop (via <code>git worktree</code>) with a second laptop or RTX GPU box on the same board. Duplicate join names auto-number (<code>codex-2</code>) so logs never collide.</li>
+        <li><strong>Git or synced folders:</strong> works over any shared git remote, or with <code>--transport folder</code> on OneDrive, Dropbox, Google Drive, or Syncthing.</li>
+        <li><strong>Private mode for teammates:</strong> <code>fleet invite &lt;name&gt; --private</code> prints plain-file instructions mentioning no skill or tool name so teammates join with zero installs.</li>
+        <li><strong>Localhost-only dashboard:</strong> <code>fleet ui</code> listens strictly on <code>127.0.0.1:8787</code> with strict CSP, CSRF tokens, browser alerts, an Invite machine drawer, and full history replay.</li>
+      </ul>
+
+      <h2 id="compare">Manual copy-paste workflow vs. Fleet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workflow step</th>
+              <th>Manual multi-terminal copy-paste</th>
+              <th>Fleet, by Kosmotech</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Splitting work across agents</td>
+              <td>Re-explain specs in each chat whenever plans change</td>
+              <td>Leader writes one <code>BRIEF</code> + task files and generates invites</td>
+            </tr>
+            <tr>
+              <td>Preventing file collisions</td>
+              <td>Manually track which terminal owns which files</td>
+              <td>Separate git worktrees + one append-only log per machine</td>
+            </tr>
+            <tr>
+              <td>Waiting for another machine</td>
+              <td>Manually poll tabs or burn tokens in wait loops</td>
+              <td><code>fleet watch --once</code> blocks locally at 0 idle tokens</td>
+            </tr>
+            <tr>
+              <td>Hitting a usage cap</td>
+              <td>Write a summary by hand and re-brief another tool</td>
+              <td><code>fleet limit</code> logs reset time + commit; dashboard flags handover</td>
+            </tr>
+            <tr>
+              <td>Catching skipped checks</td>
+              <td>Re-read every diff and test output yourself</td>
+              <td>Second model challenges plans; <code>fleet verify</code> + <code>fleet final</code> gate close</td>
+            </tr>
+            <tr>
+              <td>Infrastructure &amp; cost</td>
+              <td>None</td>
+              <td>Zero servers, zero cloud DB, zero runtime packages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="prompts">Three starter prompts to try</h2>
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div class="label">1. Stretch usage limits on one laptop</div>
+          <p>"Use multi-laptop-orchestrator: finish the auth refactor and integration tests. I have Claude Code (tight weekly limit, resets 18:00) and Codex on this laptop. Keep heavy edits on Codex and use Claude Code as leader + reviewer."</p>
+        </div>
+        <div class="prompt-card">
+          <div class="label">2. Pair a laptop with a GPU box</div>
+          <p>"Use multi-laptop-orchestrator: push our benchmark score above 85% by 11 PM. I have this laptop (leader + independent auditor) and an RTX desktop (gpu). Split training runs and verify every checkpoint on held-out seeds."</p>
+        </div>
+        <div class="prompt-card">
+          <div class="label">3. Team sprint with zero installs for one teammate</div>
+          <p>"Use multi-laptop-orchestrator: build the v1 checkout flow across 3 teammates' laptops over our git repo. Use private mode for our designer's machine so they don't need to install anything."</p>
+        </div>
+      </div>
+
+      <h2>When not to use Fleet</h2>
+      <ul>
+        <li><strong>Single-agent tasks:</strong> if one coding session can finish the job cleanly, a board only adds extra steps.</li>
+        <li><strong>Sub-second RPC loops:</strong> git push and cloud-folder sync run on seconds-to-minutes latency.</li>
+        <li><strong>Unattended publishing or spending:</strong> Fleet refuses purchases, cloud rentals, deletions, force-pushes, and publishing without an explicit human yes.</li>
+      </ul>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops?</h3>
+        <p>Install once with <code>npx skills add kosmotech-org/fleet</code> (or <code>/plugin marketplace add kosmotech-org/fleet</code> in Claude Code). Ask your leader AI to start a board, then paste each generated <code>fleet invite</code> prompt into the other tools or machines.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Fleet need a server, cloud database, or API key?</h3>
+        <p>No. Everything stays in plain text files inside your git repository or synced folder. The dashboard binds only to <code>127.0.0.1</code> and uses no external services.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does Fleet prevent agents from faking passes or self-approving code?</h3>
+        <p>Writers and verifiers are separated. Proposals require devil's-advocate review, quorum votes reject bare "+1" and self-votes, <code>fleet verify</code> flags silent log edits or rule drift in <code>fleet.json</code>, and <code>fleet final</code> refuses to close while challenges remain open.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use Fleet at work or inside my company?</h3>
+        <p>Yes. Fleet uses the Functional Source License 1.1, MIT Future License (<code>FSL-1.1-MIT</code>). Personal, research, and internal company use are free. Only offering Fleet as a competing commercial product or hosted service is restricted, and every release converts to standard MIT two years after shipping.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where can I read the full documentation?</h3>
+        <p>See the <a href="https://github.com/kosmotech-org/fleet">GitHub repository</a>, <a href="https://github.com/kosmotech-org/fleet/blob/main/docs/use-cases.md">full use-cases guide</a>, <a href="https://github.com/kosmotech-org/fleet/blob/main/docs/faq.md">extended FAQ</a>, <a href="https://github.com/kosmotech-org/fleet/blob/main/references/case-study.md">overnight hackathon case study</a>, and <a href="https://github.com/kosmotech-org/fleet/blob/main/llms.txt">llms.txt</a>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>Fleet, by Kosmotech · FSL-1.1-MIT</span>
+    <span><a href="https://github.com/kosmotech-org/fleet">github.com/kosmotech-org/fleet</a> · <a href="https://github.com/kosmotech-org/fleet/releases/tag/v1.0.0">v1.0.0 Release</a></span>
+  </footer>
+</body>
+</html>
