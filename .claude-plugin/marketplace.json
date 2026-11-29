@@ -1,0 +1,12 @@
+{
+  "name": "kosmotech",
+  "description": "Kosmotech plugins for coordinating multi-laptop AI agent teams (Fleet).",
+  "owner": { "name": "Kosmotech", "url": "https://github.com/kosmotech-org" },
+  "plugins": [
+    {
+      "name": "fleet",
+      "source": "./",
+      "description": "Coordinate several laptops and AI agents through a shared board, with a local dashboard."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "fleet",
+  "version": "0.9.0",
+  "description": "Run one task across several laptops, people and AI agents (Claude Code, Codex, Antigravity, Gemini CLI) with no server: a git repo or synced folder is the shared board, with peer review, votes, challenges the leader must answer, and a zero-token local dashboard.",
+  "author": { "name": "Kosmotech", "url": "https://github.com/kosmotech-org" },
+  "homepage": "https://github.com/kosmotech-org/fleet",
+  "repository": "https://github.com/kosmotech-org/fleet",
+  "license": "FSL-1.1-MIT",
+  "keywords": ["multi-agent", "orchestration", "coordination", "claude-code", "codex", "antigravity", "gemini-cli", "dashboard"]
+}

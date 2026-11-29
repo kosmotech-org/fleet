@@ -1,0 +1,8 @@
+{
+  "transport": "folder",
+  "title": "Hackathon night: DOOM RL agent (replay)",
+  "deadline": "2026-11-27T08:30+05:30",
+  "ack_minutes": 10,
+  "hb_minutes": 45,
+  "private": false
+}

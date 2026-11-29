@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00Z",
+  "title": "Design System: Fleet",
+  "extensions": {
+    "colorMeta": {
+      "steel-rail": {
+        "role": "primary",
+        "displayName": "Steel Rail",
+        "night": "#172b40",
+        "canonical": "oklch(31.8% 0.036 249)",
+        "tonalRamp": [
+          "oklch(15% 0.016 249)",
+          "oklch(26% 0.026 249)",
+          "oklch(38% 0.033 249)",
+          "oklch(49% 0.036 249)",
+          "oklch(61% 0.034 249)",
+          "oklch(72% 0.027 249)",
+          "oklch(84% 0.018 249)",
+          "oklch(95% 0.006 249)"
+        ]
+      },
+      "marker-blue": {
+        "role": "secondary",
+        "displayName": "Marker Blue",
+        "night": "#7fb0ff",
+        "canonical": "oklch(49.1% 0.167 260)",
+        "tonalRamp": [
+          "oklch(15% 0.076 260)",
+          "oklch(26% 0.123 260)",
+          "oklch(38% 0.155 260)",
+          "oklch(49% 0.167 260)",
+          "oklch(61% 0.157 260)",
+          "oklch(72% 0.128 260)",
+          "oklch(84% 0.082 260)",
+          "oklch(95% 0.026 260)"
+        ]
+      },
+      "working-green": {
+        "role": "tertiary",
+        "displayName": "Working Green",
+        "night": "#4fd08c",
+        "canonical": "oklch(52.7% 0.125 153)",
+        "tonalRamp": [
+          "oklch(15% 0.057 153)",
+          "oklch(26% 0.093 153)",
+          "oklch(38% 0.116 153)",
+          "oklch(49% 0.125 153)",
+          "oklch(61% 0.118 153)",
+          "oklch(72% 0.096 153)",
+          "oklch(84% 0.062 153)",
+          "oklch(95% 0.020 153)"
+        ]
+      },
+      "needs-you-red": {
+        "role": "tertiary",
+        "displayName": "Needs-You Red",
+        "night": "#ff7a6e",
+        "canonical": "oklch(54.8% 0.180 29)",
+        "tonalRamp": [
+          "oklch(15% 0.082 29)",
+          "oklch(26% 0.133 29)",
+          "oklch(38% 0.167 29)",
+          "oklch(49% 0.180 29)",
+          "oklch(61% 0.170 29)",
+          "oklch(72% 0.138 29)",
+          "oklch(84% 0.089 29)",
+          "oklch(95% 0.028 29)"
+        ]
+      },
+      "near-limit-amber": {
+        "role": "tertiary",
+        "displayName": "Near-Limit Amber",
+        "night": "#f2bd55",
+        "canonical": "oklch(53.6% 0.113 70)",
+        "tonalRamp": [
+          "oklch(15% 0.051 70)",
+          "oklch(26% 0.083 70)",
+          "oklch(38% 0.104 70)",
+          "oklch(49% 0.113 70)",
+          "oklch(61% 0.106 70)",
+          "oklch(72% 0.086 70)",
+          "oklch(84% 0.056 70)",
+          "oklch(95% 0.018 70)"
+        ]
+      },
+      "amber-magnet": {
+        "role": "tertiary",
+        "displayName": "Amber Magnet",
+        "night": "#f2bd55",
+        "canonical": "oklch(75.4% 0.151 79)",
+        "tonalRamp": [
+          "oklch(15% 0.069 79)",
+          "oklch(26% 0.112 79)",
+          "oklch(38% 0.140 79)",
+          "oklch(49% 0.151 79)",
+          "oklch(61% 0.143 79)",
+          "oklch(72% 0.116 79)",
+          "oklch(84% 0.075 79)",
+          "oklch(95% 0.024 79)"
+        ]
+      },
+      "away-grey": {
+        "role": "tertiary",
+        "displayName": "Away Grey",
+        "night": "#8c96a1",
+        "canonical": "oklch(61.2% 0.017 248)",
+        "tonalRamp": [
+          "oklch(15% 0.008 248)",
+          "oklch(26% 0.013 248)",
+          "oklch(38% 0.016 248)",
+          "oklch(49% 0.017 248)",
+          "oklch(61% 0.016 248)",
+          "oklch(72% 0.013 248)",
+          "oklch(84% 0.009 248)",
+          "oklch(95% 0.003 248)"
+        ]
+      },
+      "enamel-board": {
+        "role": "neutral",
+        "displayName": "Enamel Board",
+        "night": "#141b23",
+        "canonical": "oklch(97.5% 0.005 106)",
+        "tonalRamp": [
+          "oklch(15% 0.002 106)",
+          "oklch(26% 0.004 106)",
+          "oklch(38% 0.005 106)",
+          "oklch(49% 0.005 106)",
+          "oklch(61% 0.005 106)",
+          "oklch(72% 0.004 106)",
+          "oklch(84% 0.003 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "board-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "night": "#e9eef3",
+        "canonical": "oklch(23.7% 0.011 254)",
+        "tonalRamp": [
+          "oklch(15% 0.005 254)",
+          "oklch(26% 0.008 254)",
+          "oklch(38% 0.011 254)",
+          "oklch(49% 0.011 254)",
+          "oklch(61% 0.011 254)",
+          "oklch(72% 0.009 254)",
+          "oklch(84% 0.006 254)",
+          "oklch(95% 0.002 254)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "night": "#a4b0bc",
+        "canonical": "oklch(46.3% 0.024 251)",
+        "tonalRamp": [
+          "oklch(15% 0.011 251)",
+          "oklch(26% 0.018 251)",
+          "oklch(38% 0.022 251)",
+          "oklch(49% 0.024 251)",
+          "oklch(61% 0.023 251)",
+          "oklch(72% 0.018 251)",
+          "oklch(84% 0.012 251)",
+          "oklch(95% 0.004 251)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "Title",
+        "purpose": "Fleet wordmark in the rail only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel heads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row task titles, last seen, the Needs you head."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "List rows, events, rail tabs."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Hints, proof lines; bold for button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sub-heads, column and lane heads, counts."
+      },
+      "micro": {
+        "displayName": "Micro",
+        "purpose": "Rail status labels, state lines, map counts."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Live values; tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hung-board",
+        "value": "inset 0 0 0 1px var(--rule-strong), 0 1px 2px rgba(20,26,34,0.06), 0 8px 24px rgba(20,26,34,0.06)",
+        "purpose": "Every panel."
+      },
+      {
+        "name": "magnet",
+        "value": "0 2px 3px rgba(20,26,34,0.28)",
+        "night": "0 2px 4px rgba(0,0,0,0.55)",
+        "purpose": "Status magnets and status dots only."
+      },
+      {
+        "name": "toast",
+        "value": "0 6px 20px rgba(0,0,0,0.25)",
+        "purpose": "The copy confirmation toast."
+      }
+    ],
+    "motion": [
+      {
+        "name": "magnet-slide",
+        "value": "GSAP 0.7s power3.inOut",
+        "purpose": "A magnet moves to its new lane when a machine's state changes."
+      },
+      {
+        "name": "row-wash",
+        "value": "GSAP 1.4s power2.out, amber 20% to 0",
+        "purpose": "The row whose state changed flashes once."
+      },
+      {
+        "name": "message-dot",
+        "value": "GSAP 0.9s power2.inOut",
+        "purpose": "A dot runs along the newest hub edge per new message."
+      },
+      {
+        "name": "grid-pop",
+        "value": "GSAP 0.5s back.out(3), scale 1.6 to 1",
+        "purpose": "The newest grid cell's count pops once per new message."
+      },
+      {
+        "name": "ring-swell",
+        "value": "GSAP 0.45s power2.out, yoyo once",
+        "purpose": "The newest interchange ring on the transit map."
+      },
+      {
+        "name": "toast",
+        "value": "GSAP 0.25s power3.out in",
+        "purpose": "Copy confirmation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "All of the above are skipped; elements are set in place."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-wide",
+        "value": "1180px"
+      },
+      {
+        "name": "half-laptop",
+        "value": "980px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "phone-narrow",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Steel plate for the main action in a row or need (copy a ready ping).",
+      "html": "<button class=\"ds-btn\" type=\"button\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M5 15V5a2 2 0 0 1 2-2h8\"/></svg>Copy ping</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); font-weight: 700; font-size: 14px; padding: 7px 12px; min-height: 34px; border: 0; border-radius: 3px; background: var(--btn, #243444); color: var(--btn-ink, #f4f5f1); cursor: pointer; } .ds-btn:hover { filter: brightness(1.15); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1d5bbd); outline-offset: 2px; } .ds-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Hairline-outlined secondary action (reassign, see it over time).",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">See it over time</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); font-weight: 700; font-size: 14px; padding: 7px 12px; min-height: 34px; border: 0; border-radius: 3px; background: transparent; color: var(--ink, #1b1f24); box-shadow: inset 0 0 0 1px var(--rule-strong, #9aa1a8); cursor: pointer; } .ds-btn-ghost:hover { background: var(--board-2, #efefe9); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--focus, #1d5bbd); outline-offset: 2px; }"
+    },
+    {
+      "name": "Rail Tabs",
+      "kind": "nav",
+      "refersTo": "rail-tab",
+      "description": "View switch on the steel rail; the selected tab is a Rail Ink plate.",
+      "html": "<div class=\"ds-rail\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Board</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Connections</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">History</button></div>",
+      "css": ".ds-rail { display: flex; gap: 4px; padding: 14px 20px; background: var(--rail, #243444); } .ds-tab { font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); font-weight: 700; font-size: 15px; color: var(--rail-muted, #b9c4cf); background: transparent; border: 0; padding: 9px 14px; border-radius: 3px; cursor: pointer; } .ds-tab:hover { color: var(--rail-ink, #f4f5f1); background: rgba(255,255,255,0.06); } .ds-tab[aria-selected=\"true\"] { color: var(--rail, #243444); background: var(--rail-ink, #f4f5f1); } .ds-tab:focus-visible { outline: 2px solid var(--rail-ink, #f4f5f1); outline-offset: 2px; }"
+    },
+    {
+      "name": "Count Pill",
+      "kind": "chip",
+      "refersTo": "count-pill",
+      "description": "How many things need you: red when any, green when clear, quiet when not urgent.",
+      "html": "<span class=\"ds-count\">3</span> <span class=\"ds-count ds-clear\">0</span> <span class=\"ds-count ds-quiet\">5</span>",
+      "css": ".ds-count { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 11px; font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); font-size: 13px; font-weight: 700; background: var(--red-fill, #c4372c); color: #fff; font-variant-numeric: tabular-nums; } .ds-clear { background: var(--green-fill, #1b7f46); } .ds-quiet { background: var(--board-2, #efefe9); color: var(--muted, #4f5a66); box-shadow: inset 0 0 0 1px var(--rule-strong, #9aa1a8); }"
+    },
+    {
+      "name": "Needs You Panel",
+      "kind": "card",
+      "refersTo": "needs-head",
+      "description": "A hung board with a red head; each need is an action with its proof line.",
+      "html": "<section class=\"ds-needs\"><h2 class=\"ds-needs-head\">Needs you <span class=\"ds-count ds-inv\">1</span></h2><div class=\"ds-need\"><p class=\"ds-need-title\">gpu has not acknowledged T-6</p><p class=\"ds-need-proof\">Assigned 07:18, ACK due 07:28 · 12 min late</p></div></section>",
+      "css": ".ds-needs { background: var(--board, #f7f7f3); border-radius: 3px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--rule-strong, #9aa1a8), 0 1px 2px rgba(20,26,34,0.06), 0 8px 24px rgba(20,26,34,0.06); font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); } .ds-needs-head { margin: 0; display: flex; align-items: center; gap: 8px; background: var(--red-fill, #c4372c); color: #fff; padding: 12px 18px; font-size: 16px; } .ds-count { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 11px; font-size: 13px; font-weight: 700; } .ds-inv { background: #fff; color: var(--red-fill, #c4372c); } .ds-need { padding: 14px 18px 16px; } .ds-need-title { margin: 0; display: flex; gap: 10px; align-items: center; font-weight: 700; color: var(--ink, #1b1f24); } .ds-need-title::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--red, #c4372c); box-shadow: 0 2px 3px rgba(20,26,34,0.28); } .ds-need-proof { margin: 4px 0 0 22px; color: var(--muted, #4f5a66); font-size: 14px; }"
+    },
+    {
+      "name": "Ward Row with Magnet Lanes",
+      "kind": "custom",
+      "refersTo": "status-magnet",
+      "description": "Signature: one row per machine; its magnet sits in the lane for its state and slides when the state changes.",
+      "html": "<div class=\"ds-row\"><div><b class=\"ds-name\">cloud</b><div class=\"ds-who\">Codex · 8 cpu</div></div><div class=\"ds-task\">T-4 eval sweep</div><div class=\"ds-lanes\"><span></span><span></span><span></span><span></span><i class=\"ds-mag\"></i></div></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 120px 1fr 240px; align-items: center; gap: 16px; min-height: 96px; padding: 10px 20px; background: var(--board, #f7f7f3); border-bottom: 1px solid var(--rule, #c9ccc3); font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); } .ds-name { color: var(--blue, #1d5bbd); font-size: 16px; } .ds-who { color: var(--muted, #4f5a66); font-size: 14px; } .ds-task { color: var(--blue, #1d5bbd); font-weight: 700; } .ds-lanes { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); height: 64px; } .ds-lanes span { border-left: 1px dashed var(--rule, #c9ccc3); } .ds-lanes span:first-child { border-left-style: solid; } .ds-mag { position: absolute; top: 50%; left: calc(25% + 15px); width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: var(--green, #1b7f46); box-shadow: 0 2px 3px rgba(20,26,34,0.28); }"
+    },
+    {
+      "name": "Who-Talks-To-Whom Grid",
+      "kind": "custom",
+      "refersTo": "talk-cell-latest",
+      "description": "Connections past 8 machines: rows send, columns receive; ink-shaded counts, blue newest pair.",
+      "html": "<table class=\"ds-talk\"><caption class=\"ds-sr\">Messages: rows send, columns receive</caption><thead><tr><td></td><th scope=\"col\">leader</th><th scope=\"col\">gpu</th></tr></thead><tbody><tr><th scope=\"row\">leader</th><td class=\"ds-self\"></td><td style=\"--v:.6\">7</td></tr><tr><th scope=\"row\">gpu</th><td class=\"ds-hot\">12</td><td class=\"ds-self\"></td></tr></tbody></table>",
+      "css": ".ds-talk { border-collapse: separate; border-spacing: 3px; font-family: var(--font, 'Atkinson Hyperlegible', system-ui, sans-serif); font-variant-numeric: tabular-nums; color: var(--ink, #1b1f24); } .ds-talk th { font-size: 13px; text-align: left; padding-right: 10px; color: var(--green, #1b7f46); } .ds-talk td { min-width: 36px; height: 34px; text-align: center; font-size: 14px; border-radius: 3px; background: color-mix(in srgb, var(--ink, #1b1f24) calc(var(--v, 0) * var(--heat, 30%)), var(--board, #f7f7f3)); } .ds-talk td.ds-self { background: linear-gradient(to top right, transparent calc(50% - 0.75px), var(--rule-strong, #9aa1a8) 50%, transparent calc(50% + 0.75px)); } .ds-talk td.ds-hot { background: var(--blue, #1d5bbd); color: var(--board, #f7f7f3); font-weight: 700; } .ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ward Board and the Transit Map",
+    "overview": "The dashboard is the whiteboard a charge nurse reads at the start of a shift. Every machine is a bed row with a round status magnet, and anything that needs the leader is written in red at the top left as an action to take, never as a passive alert. The board is enamel in a steel frame rail. Marker inks do the work: blue for names, tasks and links; green for working; amber for idle or near a usage limit; red for needs-you; grey for away. One-device-pixel ruled lines are the only ornament. The Connections view switches metaphor on purpose, to a transit diagram: one line per machine, with interchange rings where machines message each other.\n\nIt is an Operate surface for long, late sessions, read beside code at half a laptop's width or from across a room on a wall monitor. Density is deliberate. Headings sit close to body size and hierarchy comes from weight, ink and position rather than big type. Calm beats spectacle: motion happens once, when something on the board changes, and never loops. Night shift is a real theme: a slate board with the same inks brightened, not an inverted afterthought.\n\nThe first dashboard was rejected as AI slop that was hard to use. That rejection is why this system avoids stat cards, a generic data table and an activity feed as page structure.",
+    "keyCharacteristics": [
+      "Enamel board panels hung on a wall, framed by a steel rail header.",
+      "Five marker inks, each with exactly one meaning.",
+      "Round status magnets are the one raised object; they slide between lanes when a machine's state changes.",
+      "One-device-pixel ruled lines (0.5px on 2x screens) as structure and the only ornament.",
+      "Atkinson Hyperlegible everywhere, with tabular numerals for every time and count.",
+      "Every status carries its proof line: what the log actually says, with a time."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink, One Meaning Rule",
+        "body": "Red means needs-you, green working, amber idle or near-limit, grey away, blue names, links and the latest message. No ink is ever used for decoration, and no status is ever shown by colour alone: a word, a lane or a magnet position carries it too.",
+        "section": "colors"
+      },
+      {
+        "name": "The Transit Inks Stay Off Status Rule",
+        "body": "Map line inks are picked per theme to stay distinguishable from red, green, amber and grey. A new machine colour must pass the same test in both themes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Heat In Ink Rule",
+        "body": "Volume shading (the who-talks-to-whom grid) mixes Board Ink into Enamel, capped at 30% by day and 34% at night, so ink text on the darkest cell stays above 7:1 and 5:1. Blue is reserved for the newest pair.",
+        "section": "colors"
+      },
+      {
+        "name": "The Close Scale Rule",
+        "body": "Headings sit at 13 and 15px against 16px body on purpose: this is a dense operations board, and hierarchy comes from weight, ink, case and position. The impeccable detector's `flat-type-hierarchy` finding is a sanctioned exception for `ui/index.html`. Do not \"fix\" it with bigger headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Times, counts, countdowns and the scrub label always use tabular numerals so live values don't jitter as they tick.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Magnets Lift Rule",
+        "body": "Nothing new gets an offset shadow unless it is a magnet. Depth inside a board comes from Enamel Shade wells and hairlines.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** give every status a word and a time, not just an ink.",
+      "**Do** keep hierarchy in weight and ink: 13px and 15px bold heads over 16px body.",
+      "**Do** use one-device-pixel rules (`--hair`) for every line and edge.",
+      "**Do** animate once per real change with GSAP, and skip the motion entirely under `prefers-reduced-motion`.",
+      "**Do** check every new ink and fill in both day and night themes, at 4.5:1 or better for text.",
+      "**Do** load nothing from the network: fonts and GSAP are self-hosted in `ui/vendor/`."
+    ],
+    "donts": [
+      "**Don't** add stat cards, hero metrics, or a generic activity feed as page structure.",
+      "**Don't** use an ink for decoration, or reuse a status ink for a second meaning.",
+      "**Don't** give anything but a magnet an offset shadow.",
+      "**Don't** run continuous or looping animation; the board is watched for hours.",
+      "**Don't** use repeating stripes or patterned fills; one ruled line says enough.",
+      "**Don't** use Away Grey or the amber magnet fill as text on Enamel; they fail contrast."
+    ]
+  }
+}

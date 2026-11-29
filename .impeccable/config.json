@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-27T16:04:19.626Z",
+        "reason": "Claude: throwaway decision-round sketch (gitignored mocks), rendered as a skeleton on the decision page; never shipped"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-27T16:04:19.991Z",
+        "reason": "Claude: throwaway decision-round sketch (gitignored mocks), rendered as a skeleton on the decision page; never shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-transit.html"
+        ],
+        "createdAt": "2026-11-27T16:04:20.428Z",
+        "reason": "Claude: throwaway decision-round sketch (gitignored mocks), never shipped"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "ui/index.html"
+        ],
+        "createdAt": "2026-11-28T09:16:51.105Z",
+        "reason": "User confirmed: dense operations board, 13/15 px headings vs 16 px body is intentional"
+      }
+    ]
+  }
+}

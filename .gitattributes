@@ -1,0 +1,2 @@
+# vendored files stay byte-identical to their upstream download (hashes in ui/vendor/README.md)
+ui/vendor/** -text
