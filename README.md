@@ -2,7 +2,7 @@
 
 # Fleet, by Kosmotech
 
-**Coordinate Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops with zero servers.**
+**Make Claude Code, Codex, Antigravity, Gemini CLI, and Cursor coordinate instead of making you copy-paste between terminals — on one laptop, across teammates, or with a GPU/cloud box. Zero servers.**
 
 <p>
   <a href="https://github.com/kosmotech-org/fleet/actions/workflows/ci.yml"><img src="https://github.com/kosmotech-org/fleet/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -35,7 +35,12 @@ npx skills add kosmotech-org/fleet
   <img alt="Fleet, by Kosmotech ward-board dashboard showing Needs you alerts, Machines status lanes, Connections graph, Post to the board, and distilled Tasks, Proposals, and Recent rows" src="docs/hero-light.svg" width="100%">
 </picture>
 
-Mix agents, accounts, and hardware: Claude Code on your main laptop, Codex on a gaming GPU, Antigravity or Gemini CLI on a second machine or cloud box. The only shared state is a git repo or a synced folder. Machines plan, hand off before hitting usage limits, review each other, vote with hard evidence, and refuse to ship unverified work.
+**Who this is for (3 real setups):**
+- **One laptop, multiple tools:** run Claude Code alongside Codex, Antigravity, or Gemini CLI in separate git worktrees, hand off work cleanly before hitting a usage cap, and let a second model verify changes instead of manually copy-pasting between terminals.
+- **Small team or hackathon:** 2–4 teammates each bringing their own laptop and their own AI subscription to one shared git repo or synced folder — no server to host.
+- **Laptop + GPU or cloud box:** plan and audit on your laptop while an RTX desktop or cloud machine runs training or heavy builds.
+
+The only shared state is a git repo or synced folder. If one agent in one terminal finishes your task cleanly, you don't need Fleet.
 
 Free to use, including at work, under [FSL-1.1-MIT](LICENSE) (Fair Source; every release becomes MIT two years after it ships). The skill inside Fleet is called `multi-laptop-orchestrator`.
 
@@ -194,7 +199,8 @@ Self-test: `python tests/test_fleet.py` runs end-to-end across git transport, fo
 
 ## FAQ
 
-- **How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across laptops?** Install once (`npx skills add kosmotech-org/fleet`), start a board in your leader AI (`fleet init`), and paste each `fleet invite <name>` prompt into the other agents.
+- **Why not just open multiple terminals?** For a quick solo task, plain terminals are simpler — use them. Fleet removes the human-as-copy-paste-router when two agents on one laptop need isolated git worktrees, usage-limit handoffs, and independent verification — or when you're coordinating across teammates' laptops or a separate GPU/cloud box.
+- **How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor?** Install once (`npx skills add kosmotech-org/fleet`), start a board in your leader AI (`fleet init`), and paste each `fleet invite <name>` prompt into the other agents (same laptop or another machine).
 - **Does Fleet need a server or cloud database?** No. State lives in plain append-only `fleet/log/<name>.md` files inside your git repo or synced folder (OneDrive, Dropbox, Google Drive, Syncthing).
 - **What happens when an agent nears its usage limit?** It logs `fleet limit "<% used>, resets <time>"` with its commit and next step; the leader shifts heavy tasks to another machine and the dashboard flags a one-click handover.
 - **How does Fleet prevent hallucinated passes or self-approved code?** A second model plays devil's advocate, quorum votes reject bare `+1` and self-votes, `fleet verify` catches tampered logs or rule drift, and `fleet final` blocks closing until checks settle.

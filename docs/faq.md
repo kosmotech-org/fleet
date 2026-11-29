@@ -4,7 +4,11 @@ Direct answers to common questions about installing, running, and trusting **Fle
 
 ---
 
-### How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor across multiple laptops?
+### Why not just open multiple terminals?
+
+If two terminals on one laptop work fine for a quick solo task, stick with plain terminals. Fleet is for when you are tired of acting as the human copy-paste router across mixed tools (Claude Code + Codex/Gemini on the same laptop with separate git worktrees, usage-limit handoffs, and independent verification), or when work spans multiple people's laptops or a separate GPU/cloud box where local terminals cannot bridge machines.
+
+### How do I connect Claude Code, Codex, Antigravity, Gemini CLI, and Cursor?
 
 Install the skill once (`npx skills add kosmotech-org/fleet`, or `/plugin marketplace add kosmotech-org/fleet` in Claude Code). Open your project in your leader AI and say: *"use multi-laptop-orchestrator: build X, I have 3 laptops."* The leader runs `fleet init`, prints a copy-paste invite for each machine (`fleet invite <name>`), and each other AI joins the shared git repo or synced folder.
 

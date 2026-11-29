@@ -1,6 +1,6 @@
 # Fleet, by Kosmotech
 
-> Zero-server multi-laptop, multi-agent coordination for Claude Code, Codex, Antigravity, Gemini CLI, and Cursor. One stdlib Python file (`fleet.py`), plain append-only logs in a git repo or synced folder, devil's-advocate peer review, quorum voting, tamper detection, usage-limit handovers, and a 0-token local ward-board dashboard (`http://127.0.0.1:8787`).
+> Zero-server coordination for Claude Code, Codex, Antigravity, Gemini CLI, and Cursor — on one laptop (mixed tools in git worktrees), across teammates' laptops, or with a separate GPU/cloud box. One stdlib Python file (`fleet.py`), plain append-only logs in a git repo or synced folder, devil's-advocate peer review, quorum voting, tamper detection, usage-limit handovers, and a 0-token local ward-board dashboard (`http://127.0.0.1:8787`).
 
 ## Quick Facts
 
