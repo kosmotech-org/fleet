@@ -524,7 +524,10 @@ function renderRows(st) {
   const names = Object.keys(st.members).filter((n) => !st.members[n].isHuman);
   $("#machine-count").textContent = names.length;
   const rows = $("#rows");
-  if (!names.length) { rows.innerHTML = `<li class="empty-board">No machine has joined yet. On each machine run <code>python fleet.py join &lt;name&gt;</code>.</li>`; return; }
+  if (!names.length) {
+    rows.innerHTML = `<li class="empty-board"><span>No machine has joined yet. Invite a laptop or AI agent, or run <code>python fleet.py join &lt;name&gt;</code>.</span><button class="btn sm" type="button" data-open-invite>+ Invite machine</button></li>`;
+    return;
+  }
   const totalTasks = Object.values(st.tasks).length;
   const canPost = Boolean(board && !board.demo && board.human);
   rows.innerHTML = names.map((n) => {
@@ -584,7 +587,9 @@ function renderRows(st) {
       <div class="m-limit-cell" title="${esc(limitFull)}"><div class="m-limit${lvlCls}">${esc(limitLabel)}</div>${pct !== null ? `<div class="gauge${gaugeCls}" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ""}${limitByHtml}${setLimBtn}</div>
       <div class="lanes" role="img" aria-label="${esc(n)}: ${LANE_LABEL[m.status]}">${LANES.map(() => "<span></span>").join("")}<i class="magnet s-${m.status}${isWarn ? " limit" : ""}"></i></div>
     </li>`;
-  }).join("");
+  }).join("") + (names.length === 1
+    ? `<li class="invite-hint-row"><span>Only one machine is on this board. Add another laptop or AI agent to split work and peer-review.</span><button class="btn ghost sm" type="button" data-open-invite>+ Invite machine</button></li>`
+    : "");
   placeMagnets(st);
 }
 
@@ -890,9 +895,12 @@ function pulseNew(newMsgs) {
   if (cell && !$("#view-board").hidden) gsap.fromTo(cell, { scale: 1.5 }, { scale: 1, duration: 0.5, ease: "back.out(3)" });
 }
 
-// ------------------------------------------------------------------ Machine detail drawer
+// ------------------------------------------------------------------ Machine & invite drawers
+let inviteDrawerOpen = false;
 function openDrawer(name, triggerEl = null) {
   if (!lastState || !lastState.members[name]) return;
+  inviteDrawerOpen = false;
+  const idr = $("#invite-drawer"); if (idr) idr.hidden = true;
   drawerMachine = name;
   drawerReturnFocus = triggerEl || document.activeElement;
   renderDrawer();
@@ -901,10 +909,33 @@ function openDrawer(name, triggerEl = null) {
   if (window.gsap && !reduceMotion) gsap.fromTo(d, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" });
   $("#drawer-close")?.focus();
 }
+function syncInviteDrawer() {
+  const isDemo = Boolean(board?.demo);
+  const demoEl = $("#invite-drawer-demo"), gen = $("#invite-drawer-gen"), nameInp = $("#invite-drawer-name"), privInp = $("#invite-drawer-private");
+  if (demoEl) demoEl.hidden = !isDemo;
+  if (gen) gen.disabled = isDemo;
+  if (nameInp) nameInp.disabled = isDemo;
+  if (privInp) privInp.disabled = isDemo;
+}
+function openInviteDrawer(triggerEl = null) {
+  drawerMachine = null;
+  const md = $("#machine-drawer"); if (md) md.hidden = true;
+  inviteDrawerOpen = true;
+  drawerReturnFocus = triggerEl || document.activeElement;
+  syncInviteDrawer();
+  const d = $("#invite-drawer"), bd = $("#drawer-backdrop");
+  if (!d || !bd) return;
+  bd.hidden = false; d.hidden = false;
+  if (window.gsap && !reduceMotion) gsap.fromTo(d, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24, ease: "power3.out" });
+  (board?.demo ? $("#invite-drawer-close") : $("#invite-drawer-name"))?.focus();
+}
 function closeDrawer() {
   drawerMachine = null;
-  $("#machine-drawer").hidden = true;
-  $("#drawer-backdrop").hidden = true;
+  inviteDrawerOpen = false;
+  const md = $("#machine-drawer"), idr = $("#invite-drawer"), bd = $("#drawer-backdrop");
+  if (md) md.hidden = true;
+  if (idr) idr.hidden = true;
+  if (bd) bd.hidden = true;
   drawerReturnFocus?.focus?.();
   drawerReturnFocus = null;
 }
@@ -1006,6 +1037,7 @@ function renderSettings(st) {
   }
   const ig = $("#invite-gen");
   if (ig) ig.disabled = Boolean(board?.demo);
+  syncInviteDrawer();
 }
 
 // ------------------------------------------------------------------ Composer
@@ -1171,6 +1203,7 @@ document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-copy]"); if (b) return copy(b.dataset.copy, b.dataset.what);
   const t = e.target.closest("[data-tab]"); if (t) { selectTab(t.dataset.tab); $("#" + t.dataset.tab).focus(); return; }
   const dr = e.target.closest("[data-drawer]"); if (dr) return openDrawer(dr.dataset.drawer, dr);
+  const inv = e.target.closest("[data-open-invite]"); if (inv) return openInviteDrawer(inv);
   const ex = e.target.closest("[data-expand]");
   if (ex) { const id = ex.dataset.expand; if (expanded.has(id)) expanded.delete(id); else expanded.add(id); render(); return; }
   const qa = e.target.closest("[data-quick-answer]");
@@ -1263,9 +1296,10 @@ document.addEventListener("submit", async (e) => {
   }
 });
 $("#drawer-close")?.addEventListener("click", closeDrawer);
+$("#invite-drawer-close")?.addEventListener("click", closeDrawer);
 $("#drawer-backdrop")?.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && drawerMachine) return closeDrawer();
+  if (e.key === "Escape" && (drawerMachine || inviteDrawerOpen)) return closeDrawer();
   if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
     const q = !$("#view-history").hidden ? $("#hist-q") : $("#rec-q");
     if (q) { e.preventDefault(); q.focus(); }
@@ -1293,17 +1327,21 @@ $("#board-edit-form")?.addEventListener("submit", async (e) => {
   if (!res.ok) { stEl.textContent = res.data.error || "Save failed"; stEl.className = "post-status err"; }
   else { stEl.textContent = "Saved."; stEl.className = "post-status ok"; await load(); }
 });
-$("#invite-form")?.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = $("#invite-name").value.trim(), priv = $("#invite-private").checked ? "1" : "0", stEl = $("#invite-status");
+async function submitInvite(nameSel, privSel, outWrapSel, outSel, statusSel) {
+  const stEl = $(statusSel);
+  if (board?.demo) { stEl.textContent = "Demo board is read-only. Start a real board with fleet init."; stEl.className = "post-status err"; return; }
+  const name = $(nameSel).value.trim(), priv = $(privSel).checked ? "1" : "0";
   if (!SAFE_NAME.test(name)) { stEl.textContent = "Use lowercase letters, digits, - or _ (1–24 chars)."; stEl.className = "post-status err"; return; }
   const r = await fetch(`api/invite?name=${encodeURIComponent(name)}&private=${priv}`, { headers: { "X-Fleet-Token": board?.post_token || "" } });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { stEl.textContent = data.error || "Invite failed"; stEl.className = "post-status err"; return; }
-  $("#invite-out").textContent = data.invite; $("#invite-out-wrap").hidden = false;
+  $(outSel).textContent = data.invite; $(outWrapSel).hidden = false;
   stEl.textContent = `Ready for ${data.name}.`; stEl.className = "post-status ok";
-});
+}
+$("#invite-form")?.addEventListener("submit", (e) => { e.preventDefault(); submitInvite("#invite-name", "#invite-private", "#invite-out-wrap", "#invite-out", "#invite-status"); });
 $("#invite-copy")?.addEventListener("click", () => copy($("#invite-out").textContent, "the invite prompt"));
+$("#invite-drawer-form")?.addEventListener("submit", (e) => { e.preventDefault(); submitInvite("#invite-drawer-name", "#invite-drawer-private", "#invite-drawer-out-wrap", "#invite-drawer-out", "#invite-drawer-status"); });
+$("#invite-drawer-copy")?.addEventListener("click", () => copy($("#invite-drawer-out").textContent, "the invite prompt"));
 
 function setPref(key, val, apply) { try { localStorage.setItem(key, val); } catch {} apply(); applyPrefs(); render(); }
 $("#pref-clock-12")?.addEventListener("click", () => setPref("fleet-clock", "12", () => { prefClock = "12"; }));

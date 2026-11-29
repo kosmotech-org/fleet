@@ -18,6 +18,7 @@
     <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
     <symbol id="i-chev" viewBox="0 0 20 20"><path d="m7.5 5 5 5-5 5"/></symbol>
     <symbol id="i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
   </svg>
 
   <header class="rail">
@@ -40,10 +41,16 @@
       <div id="dl-wrap" hidden><dt>Deadline</dt><dd id="deadline">--</dd></div>
       <div id="left-wrap" hidden><dt>Time left</dt><dd id="left">--</dd></div>
     </dl>
-    <button id="alerts-btn" class="bell" type="button" aria-pressed="false" title="Notify me about new needs-you items when this tab is in the background">
-      <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13h13L15 10.7V7.5a5 5 0 0 0-5-5Z"/><path d="M8.2 15.5a1.9 1.9 0 0 0 3.6 0"/></svg>
-      <span id="alerts-label">Alerts off</span>
-    </button>
+    <div class="rail-actions">
+      <button id="rail-invite-btn" class="rail-btn rail-invite" type="button" data-open-invite title="Invite another laptop or AI agent to this board">
+        <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
+        <span id="rail-invite-label">Invite machine</span>
+      </button>
+      <button id="alerts-btn" class="bell" type="button" aria-pressed="false" title="Notify me about new needs-you items when this tab is in the background">
+        <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13h13L15 10.7V7.5a5 5 0 0 0-5-5Z"/><path d="M8.2 15.5a1.9 1.9 0 0 0 3.6 0"/></svg>
+        <span id="alerts-label">Alerts off</span>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -59,7 +66,10 @@
       <div class="main-col">
         <section class="ward" aria-labelledby="ward-h">
           <div class="ward-head">
-            <h2 id="ward-h">Machines <span id="machine-count" class="count quiet">0</span></h2>
+            <div class="ward-title">
+              <h2 id="ward-h">Machines <span id="machine-count" class="count quiet">0</span></h2>
+              <button id="ward-invite-btn" class="btn ghost sm ward-invite" type="button" data-open-invite>+ Invite</button>
+            </div>
             <span class="col-h" aria-hidden="true">Doing now</span>
             <span class="col-h" aria-hidden="true">Last seen</span>
             <span class="col-h col-limit" aria-hidden="true">Usage limit</span>
@@ -320,6 +330,37 @@
       <button id="drawer-close" class="btn ghost icon-btn" type="button" aria-label="Close machine details"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <aside id="invite-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="invite-drawer-title" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="invite-drawer-title">Invite a machine</h2>
+        <div class="drawer-sub">Generate a copy-paste prompt for another laptop or AI agent on this board.</div>
+      </div>
+      <button id="invite-drawer-close" class="btn ghost icon-btn" type="button" aria-label="Close invite panel"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <div id="invite-drawer-demo" class="invite-demo-note" hidden>
+        <strong>Demo board is read-only.</strong> Invites need a real board so the generated prompt points to your repo or synced folder. Start one with <code>python fleet.py init</code>.
+      </div>
+      <form id="invite-drawer-form" class="invite-form">
+        <div class="field">
+          <label for="invite-drawer-name">Machine name</label>
+          <input id="invite-drawer-name" type="text" maxlength="24" placeholder="e.g. codex, gpu, laptop-2">
+        </div>
+        <label class="check-inline"><input id="invite-drawer-private" type="checkbox"> Private mode (hide your own folder path and hardware)</label>
+        <div class="invite-row">
+          <button id="invite-drawer-gen" class="btn" type="submit">Generate invite</button>
+        </div>
+        <div id="invite-drawer-out-wrap" class="invite-out" hidden>
+          <pre id="invite-drawer-out"></pre>
+          <button id="invite-drawer-copy" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy invite</button>
+        </div>
+        <span id="invite-drawer-status" class="post-status" role="status" aria-live="polite"></span>
+      </form>
+      <p class="hint">Need to check board settings or integrity? The same invite form is also available under <strong>Settings</strong>.</p>
+    </div>
   </aside>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
