@@ -46,6 +46,9 @@
         <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
         <span id="rail-invite-label">Invite machine</span>
       </button>
+      <button id="theme-toggle" class="rail-btn rail-theme" type="button" title="Switch between Day Enamel and Night Shift themes" aria-label="Switch theme">
+        <span id="theme-toggle-label">Night</span>
+      </button>
       <button id="alerts-btn" class="bell" type="button" aria-pressed="false" title="Notify me about new needs-you items when this tab is in the background">
         <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13h13L15 10.7V7.5a5 5 0 0 0-5-5Z"/><path d="M8.2 15.5a1.9 1.9 0 0 0 3.6 0"/></svg>
         <span id="alerts-label">Alerts off</span>
@@ -189,6 +192,8 @@
               <option value="alerts">Challenges / blocked</option>
             </select>
             <input id="rec-q" type="search" placeholder="Search… (/)" aria-label="Search recent events">
+            <span id="rec-match" class="filter-match"></span>
+            <button id="rec-clear" class="btn ghost sm" type="button" hidden>Clear</button>
           </div>
           <ol id="recent" class="events"></ol>
         </section>
@@ -229,6 +234,7 @@
         </select>
         <input id="hist-q" type="search" placeholder="Search task id, machine, or text…" aria-label="Search history">
         <span id="hist-match" class="filter-match"></span>
+        <button id="hist-clear" class="btn ghost sm" type="button" hidden>Clear</button>
       </div>
       <ol id="history" class="events full"></ol>
     </section>
