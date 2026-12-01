@@ -8,6 +8,7 @@
 @import url("./base.css");
 
 /* ---------- base extensions ---------- */
+:root[data-theme="dark"] { color-scheme: dark; }
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 ol { list-style: none; margin: 0; padding: 0; }
 a { color: var(--color-cool); text-underline-offset: 3px; }
@@ -162,7 +163,7 @@ main { max-width: var(--container); margin: 0 auto; padding: var(--space-lg) var
 .need-title { font-weight: 700; font-size: var(--text-md); color: var(--color-ink); display: inline-flex; gap: var(--space-xs); align-items: center; min-width: 0; overflow-wrap: break-word; }
 .need-title::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--color-bad); }
 .need.warn .need-title::before { background: var(--color-accent); }
-.need-proof { margin: 0; color: var(--color-muted); font-size: var(--text-sm); flex: 1 1 280px; min-width: 0; overflow-wrap: break-word; }
+.need-proof { margin: 0; color: var(--color-muted); font-size: var(--text-sm); flex: 1 1 280px; min-width: 0; overflow-wrap: anywhere; }
 .need-actions { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin-left: auto; }
 .need-empty { padding: var(--space-md); color: var(--color-muted); font-size: var(--text-sm); }
 
