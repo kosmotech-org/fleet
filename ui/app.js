@@ -567,7 +567,7 @@ function renderRows(st) {
     const claimsHtml = m.claims?.length
       ? `<div class="m-who" title="${esc(m.claims.map((c) => `${c.resource}${c.note ? ": " + c.note : ""}`).join(" | "))}">Holds: ${m.claims.map((c) => `<span class="t-id">${esc(c.resource)}</span>`).join(", ")}</div>` : "";
     const sessHtml = m.session
-      ? `<div class="${m.session.alive ? "m-who" : "m-limit warn"}">${m.session.alive ? `Session alive (${esc(m.session.status || "running")})` : "Session dead"}</div>` : "";
+      ? `<div class="m-sess${m.session.alive ? "" : " dead"}"><i aria-hidden="true"></i>${m.session.alive ? `Session alive (${esc(m.session.status || "running")})` : "Session dead"}</div>` : "";
     return `<li class="row${m.status === "needs" ? " needs-you" : ""}" data-name="${esc(n)}">
       <div>
         <div class="m-head"><button class="m-name-btn" type="button" data-drawer="${esc(n)}" title="Open details for ${esc(n)}">${esc(n)}${icon("chev")}</button></div>
@@ -577,8 +577,8 @@ function renderRows(st) {
         <div class="m-split" title="Work split: ${mine} of ${totalTasks} tasks"><span>${esc(splitSummary)}</span>${mine ? `<span class="split-bar" aria-hidden="true"><i style="width:${share}%"></i></span>` : ""}</div>
       </div>
       <div>
-        <div class="m-task${task ? "" : " none"}">${esc(task || (m.left ? "Away" : "Nothing assigned"))}</div>
-        <div class="m-proof">${esc(proof)}</div>
+        <div class="m-task${task ? "" : " none"}"${task ? ` title="${esc(task)}"` : ""}>${esc(task || (m.left ? "Away" : "Nothing assigned"))}</div>
+        <div class="m-proof" title="${esc(proof)}">${esc(proof)}</div>
         <span class="m-limit-chip${lvlCls}" title="${esc(limitFull)}">${esc(m.limit || i.limit_resets ? limitLabel : "Limit: not reported")}${m.limitBy ? ` · by ${esc(m.limitBy)}` : ""}</span>
         <span class="state-chip"><i style="background:var(--${LANE_INK[m.status]})"></i>${LANE_LABEL[m.status]}</span>
         ${assignQuick ? `<div class="m-row-actions">${assignQuick}</div>` : ""}
@@ -675,7 +675,7 @@ function renderLower(st, msgs) {
   }).join("") : `<li class="quiet-note">No proposals yet.</li>`;
 
   syncFilterMembers("#rec-who", st);
-  renderEventList("#recent", msgs.filter((m) => m.type !== "HB").reverse(), "rec", 18, "#rec-who", "#rec-type", "#rec-q");
+  renderEventList("#recent", msgs.filter((m) => m.type !== "HB").reverse(), "rec", 18, "#rec-who", "#rec-type", "#rec-q", "#rec-match", "#rec-clear");
 }
 
 function syncFilterMembers(selId, st) {
@@ -694,9 +694,11 @@ function filterEvents(list, whoId, typeId, qId) {
     return true;
   });
 }
-function renderEventList(targetId, list, prefix, limit, whoId, typeId, qId, matchId = null) {
+function renderEventList(targetId, list, prefix, limit, whoId, typeId, qId, matchId = null, clearId = null) {
+  const hasFilter = Boolean($(whoId)?.value || $(typeId)?.value || ($(qId)?.value || "").trim());
   const filtered = filterEvents(list, whoId, typeId, qId);
   if (matchId && $(matchId)) $(matchId).textContent = filtered.length === list.length ? `${list.length} events` : `${filtered.length} of ${list.length}`;
+  if (clearId && $(clearId)) $(clearId).hidden = !hasFilter;
   const shown = limit ? filtered.slice(0, limit) : filtered;
   $(targetId).innerHTML = shown.map((m) => {
     const det = eventDetail(m), id = `${prefix}:${m.id}`, open = Boolean(det) && (!prefClamp || expanded.has(id));
@@ -800,7 +802,7 @@ function renderMap(st, msgs) {
   svg.innerHTML = out;
   const sc = $("#map-scroll");
   if (sc) sc.scrollLeft = sc.scrollWidth;  // open at now!
-  legend.innerHTML = names.map((n) => `<li><span class="swatch" style="background:var(--line-${color[n]})"></span>${esc(n)}<span class="st">${LANE_LABEL[st.members[n].status]}</span></li>`).join("");
+  legend.innerHTML = names.map((n) => `<li><button class="legend-btn" type="button" data-drawer="${esc(n)}" title="Open details for ${esc(n)}"><span class="swatch" style="background:var(--line-${color[n]})"></span>${esc(n)}<span class="st">${LANE_LABEL[st.members[n].status]}</span></button></li>`).join("");
   const busiest = Object.entries(pairs).sort((a, b) => b[1] - a[1]).slice(0, 6);
   links.innerHTML = busiest.map(([k, v]) => `<li>${esc(k)}<span class="n">${v}</span></li>`).join("") || `<li class="quiet-note">No direct messages yet.</li>`;
 }
@@ -987,14 +989,27 @@ function renderDrawer() {
 // ------------------------------------------------------------------ History & Settings
 function renderHistory(st, all) {
   syncFilterMembers("#hist-who", st);
-  renderEventList("#history", all.slice(0, pos).filter((m) => m.type !== "HB").reverse(), "hist", 0, "#hist-who", "#hist-type", "#hist-q", "#hist-match");
+  renderEventList("#history", all.slice(0, pos).filter((m) => m.type !== "HB").reverse(), "hist", 0, "#hist-who", "#hist-type", "#hist-q", "#hist-match", "#hist-clear");
   const s = $("#scrub"); s.max = all.length; s.value = pos;
   $("#scrub-label").textContent = live ? "Showing now" : pos ? `Showing ${hhmm(all[pos - 1]?.t)} · ${pos} of ${all.length}` : `Start · 0 of ${all.length}`;
+}
+
+function isDarkActive() {
+  if (prefTheme === "dark") return true;
+  if (prefTheme === "light") return false;
+  return Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
 }
 
 function applyPrefs() {
   if (prefTheme === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = prefTheme;
+  const dark = isDarkActive();
+  const tt = $("#theme-toggle"), ttl = $("#theme-toggle-label");
+  if (tt && ttl) {
+    ttl.textContent = dark ? "Day" : "Night";
+    tt.setAttribute("aria-pressed", String(dark));
+    tt.title = dark ? "Switch to Day Enamel theme" : "Switch to Night Shift theme";
+  }
   $("#pref-clock-12")?.setAttribute("aria-pressed", String(prefClock === "12"));
   $("#pref-clock-24")?.setAttribute("aria-pressed", String(prefClock === "24"));
   $("#pref-theme-auto")?.setAttribute("aria-pressed", String(prefTheme === "auto"));
@@ -1247,6 +1262,7 @@ document.addEventListener("click", async (e) => {
   }
   const op = e.target.closest("[data-open-prop]");
   if (op) {
+    selectWorkTab("proposals");
     const pid = op.dataset.openProp; expanded.add("prop:" + pid); render();
     $("#prop-item-" + pid)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     return;
@@ -1299,11 +1315,42 @@ $("#drawer-close")?.addEventListener("click", closeDrawer);
 $("#invite-drawer-close")?.addEventListener("click", closeDrawer);
 $("#drawer-backdrop")?.addEventListener("click", closeDrawer);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && (drawerMachine || inviteDrawerOpen)) return closeDrawer();
+  if (e.key === "Escape") {
+    if (drawerMachine || inviteDrawerOpen) return closeDrawer();
+    const act = document.activeElement;
+    if (act && (act.id === "rec-q" || act.id === "hist-q")) {
+      if (act.value) { act.value = ""; board && render(); }
+      else act.blur();
+      return;
+    }
+  }
   if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+    if ($("#view-history").hidden) selectWorkTab("recent");
     const q = !$("#view-history").hidden ? $("#hist-q") : $("#rec-q");
     if (q) { e.preventDefault(); q.focus(); }
   }
+});
+function selectWorkTab(name) {
+  for (const t of document.querySelectorAll(".work-tabs [role=tab]")) {
+    const on = t.dataset.workTab === name;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    const p = $("#" + t.getAttribute("aria-controls"));
+    if (p) p.hidden = !on;
+  }
+}
+document.querySelector(".work-tabs")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[role=tab]");
+  if (b && b.dataset.workTab) selectWorkTab(b.dataset.workTab);
+});
+document.querySelector(".work-tabs")?.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const tabs = [...document.querySelectorAll(".work-tabs [role=tab]")];
+  const k = tabs.indexOf(document.activeElement);
+  if (k < 0) return;
+  const n = tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+  n.focus();
+  if (n.dataset.workTab) selectWorkTab(n.dataset.workTab);
 });
 $("#composer-toggle")?.addEventListener("click", () => {
   const open = !$("#composer")?.classList.contains("open");
@@ -1319,6 +1366,18 @@ for (const id of ["#rec-who", "#rec-type", "#rec-q", "#hist-who", "#hist-type", 
   $(id)?.addEventListener("input", () => board && render());
   $(id)?.addEventListener("change", () => board && render());
 }
+$("#rec-clear")?.addEventListener("click", () => {
+  $("#rec-who").value = ""; $("#rec-type").value = ""; $("#rec-q").value = "";
+  if (board) render();
+});
+$("#hist-clear")?.addEventListener("click", () => {
+  $("#hist-who").value = ""; $("#hist-type").value = ""; $("#hist-q").value = "";
+  if (board) render();
+});
+$("#theme-toggle")?.addEventListener("click", () => {
+  const next = isDarkActive() ? "light" : "dark";
+  setPref("fleet-theme", next, () => { prefTheme = next; });
+});
 $("#board-edit-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const stEl = $("#edit-board-status");
