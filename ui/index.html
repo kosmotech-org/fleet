@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fleet, by Kosmotech</title>
-  <meta name="description" content="Local ward-board dashboard for Fleet, by Kosmotech: live machines, usage limits, connections, tasks, votes, and history replay.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Local dashboard for Fleet, by Kosmotech: live machines, usage limits, connections, tasks, proposals, and history replay.">
+  <meta name="color-scheme" content="dark light">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23243444' stroke='%23243444' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='5' cy='8' r='3'/%3E%3Ccircle cx='27' cy='8' r='3'/%3E%3Ccircle cx='16' cy='28' r='3'/%3E%3Cpath d='M16 16 5 8M16 16 27 8M16 16v12'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23d8a33a' stroke='%23d8a33a' stroke-width='1.6'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Ccircle cx='5' cy='8' r='3'/%3E%3Ccircle cx='27' cy='8' r='3'/%3E%3Ccircle cx='16' cy='28' r='3'/%3E%3Cpath d='M16 16 5 8M16 16 27 8M16 16v12'/%3E%3C/g%3E%3C/svg%3E">
   <script src="vendor/gsap/gsap.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg width="0" height="0" class="svg-defs" aria-hidden="true">
     <symbol id="i-copy" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5"/><path d="M13.5 4.5v-1A1.5 1.5 0 0 0 12 2H4.5A1.5 1.5 0 0 0 3 3.5V13a1.5 1.5 0 0 0 1.5 1.5h1"/></symbol>
     <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/></symbol>
     <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
@@ -22,165 +22,162 @@
   </svg>
 
   <header class="rail">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="5" cy="8" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="16" cy="28" r="3"/><path d="M16 16 5 8M16 16 27 8M16 16v12"/></svg>
-      <div class="brand-text">
-        <span class="product">Fleet</span>
-        <span class="byline">by Kosmotech</span>
-        <h1 id="title">Board</h1>
+    <div class="rail-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><circle cx="5" cy="8" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="16" cy="28" r="3"/><path d="M16 16 5 8M16 16 27 8M16 16v12"/></svg>
+        <div class="brand-text">
+          <span class="product">Fleet</span>
+          <span class="byline">by Kosmotech</span>
+          <h1 id="title">Board</h1>
+        </div>
       </div>
-    </div>
-    <nav class="tabs" role="tablist" aria-label="Views">
-      <button role="tab" id="tab-board" aria-controls="view-board" aria-selected="true">Board</button>
-      <button role="tab" id="tab-connections" aria-controls="view-connections" aria-selected="false" tabindex="-1">Connections</button>
-      <button role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" tabindex="-1">History</button>
-      <button role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false" tabindex="-1">Settings</button>
-    </nav>
-    <dl class="status">
-      <div><dt>Status</dt><dd id="live"><span class="live-dot"></span><span id="live-text">Connecting…</span></dd></div>
-      <div id="dl-wrap" hidden><dt>Deadline</dt><dd id="deadline">--</dd></div>
-      <div id="left-wrap" hidden><dt>Time left</dt><dd id="left">--</dd></div>
-    </dl>
-    <div class="rail-actions">
-      <button id="rail-invite-btn" class="rail-btn rail-invite" type="button" data-open-invite title="Invite another laptop or AI agent to this board">
-        <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
-        <span id="rail-invite-label">Invite machine</span>
-      </button>
-      <button id="theme-toggle" class="rail-btn rail-theme" type="button" title="Switch between Day Enamel and Night Shift themes" aria-label="Switch theme">
-        <span id="theme-toggle-label">Night</span>
-      </button>
-      <button id="alerts-btn" class="bell" type="button" aria-pressed="false" title="Notify me about new needs-you items when this tab is in the background">
-        <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13h13L15 10.7V7.5a5 5 0 0 0-5-5Z"/><path d="M8.2 15.5a1.9 1.9 0 0 0 3.6 0"/></svg>
-        <span id="alerts-label">Alerts off</span>
-      </button>
+
+      <nav class="tabs" role="tablist" aria-label="Views">
+        <button type="button" role="tab" id="tab-board" aria-controls="view-board" aria-selected="true">Board</button>
+        <button type="button" role="tab" id="tab-connections" aria-controls="view-connections" aria-selected="false" tabindex="-1">Connections</button>
+        <button type="button" role="tab" id="tab-history" aria-controls="view-history" aria-selected="false" tabindex="-1">History</button>
+        <button type="button" role="tab" id="tab-settings" aria-controls="view-settings" aria-selected="false" tabindex="-1">Settings</button>
+      </nav>
+
+      <div class="rail-right">
+        <dl class="status">
+          <div><dt>Status</dt><dd id="live"><span class="live-dot"></span><span id="live-text">Connecting…</span></dd></div>
+          <div id="dl-wrap" hidden><dt>Deadline</dt><dd id="deadline">--</dd></div>
+          <div id="left-wrap" hidden><dt>Time left</dt><dd id="left">--</dd></div>
+        </dl>
+
+        <div class="rail-actions">
+          <button id="rail-invite-btn" class="rail-btn rail-invite" type="button" data-open-invite title="Invite another laptop or AI agent to this board">
+            <svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>
+            <span id="rail-invite-label">Invite</span>
+          </button>
+          <button id="theme-toggle" class="rail-btn rail-theme" type="button" title="Switch between dark graphite and light paper themes" aria-label="Switch theme">
+            <span id="theme-toggle-label">Day</span>
+          </button>
+          <button id="alerts-btn" class="bell" type="button" aria-pressed="false" title="Notify me about new needs-you items when this tab is in the background">
+            <svg class="i" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5a5 5 0 0 0-5 5v3.2L3.5 13h13L15 10.7V7.5a5 5 0 0 0-5-5Z"/><path d="M8.2 15.5a1.9 1.9 0 0 0 3.6 0"/></svg>
+            <span id="alerts-label">Alerts off</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section id="view-board" role="tabpanel" aria-labelledby="tab-board" class="view board-view">
-      <div class="board-top">
-      <div class="side-col">
-        <section class="needs" aria-labelledby="needs-h">
-          <h2 id="needs-h" class="needs-head">Needs you <span id="needs-count" class="count">0</span></h2>
-          <ol id="needs" class="needs-list"></ol>
-        </section>
-      </div>
-
-      <div class="main-col">
-        <section class="ward" aria-labelledby="ward-h">
-          <div class="ward-head">
-            <div class="ward-title">
-              <h2 id="ward-h">Machines <span id="machine-count" class="count quiet">0</span></h2>
-              <button id="ward-invite-btn" class="btn ghost sm ward-invite" type="button" data-open-invite>+ Invite</button>
-            </div>
-            <span class="col-h" aria-hidden="true">Doing now</span>
-            <span class="col-h" aria-hidden="true">Last seen</span>
-            <span class="col-h col-limit" aria-hidden="true">Usage limit</span>
-            <div class="lane-heads" aria-hidden="true"><span>Needs</span><span>Working</span><span>Idle</span><span>Away</span></div>
+      <section class="needs" aria-labelledby="needs-h">
+        <div class="needs-head">
+          <div class="head-group">
+            <h2 id="needs-h">Needs you</h2>
+            <span id="needs-count" class="count">0</span>
           </div>
-          <ol id="rows" class="rows"></ol>
-        </section>
-
-        <div class="mid-row">
-          <section class="netmap" aria-labelledby="net-h">
-            <div class="net-head">
-              <h2 id="net-h">Connections</h2>
-              <button class="btn ghost" type="button" data-tab="tab-connections">See over time</button>
-            </div>
-            <p id="net-hint" class="hint">Who talks to whom. A thicker line means more messages; blue carried the latest.</p>
-            <div class="net-body">
-              <svg id="net" viewBox="0 0 360 136" role="img" aria-label="Map of the machines and the messages between them"></svg>
-              <div id="net-grid" role="region" aria-label="Who talks to whom" tabindex="0"></div>
-              <div class="net-side">
-                <div>
-                  <h3>Busiest links</h3>
-                  <ol id="net-links" class="links"></ol>
-                </div>
-                <div>
-                  <h3>Latest message</h3>
-                  <p id="net-last" class="quiet-note"></p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="composer" class="composer" aria-labelledby="composer-h">
-            <div class="composer-head">
-              <h2 id="composer-h">Post to the board</h2>
-              <span id="composer-who" class="composer-who"></span>
-              <button id="composer-toggle" class="btn ghost composer-toggle" type="button" aria-expanded="false" aria-controls="composer-body">Write</button>
-            </div>
-            <div id="composer-body" class="composer-body">
-              <div id="composer-demo" class="composer-note" hidden>Demo board is read-only.</div>
-              <div id="composer-setup" class="composer-setup" hidden>
-                <p class="composer-note">Join once as a human on this computer to post from the browser:</p>
-                <button class="btn ghost" type="button" data-copy="python fleet.py join &lt;your-name&gt; --role human" data-what="the human join command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy join command</button>
-              </div>
-              <form id="post-form" class="composer-form">
-                <div class="composer-row">
-                  <div class="field">
-                    <label for="post-type">Action</label>
-                    <select id="post-type">
-                      <option value="NOTE">Note</option>
-                      <option value="ASSIGN">Assign task</option>
-                      <option value="QUESTION">Ask question</option>
-                      <option value="ANSWER">Answer (Q/C)</option>
-                      <option value="CHALLENGE">Challenge</option>
-                      <option value="LIMIT">Set usage limit</option>
-                    </select>
-                  </div>
-                  <div class="field" id="field-to">
-                    <label for="post-to" id="post-to-label">To</label>
-                    <select id="post-to"><option value="-">Everyone</option></select>
-                  </div>
-                  <div class="field" id="field-target" hidden>
-                    <label for="post-target" id="post-target-label">Target</label>
-                    <select id="post-target"><option value="-">The plan (-)</option></select>
-                  </div>
-                </div>
-                <div class="field" id="field-title" hidden>
-                  <label for="post-title">Task title</label>
-                  <input id="post-title" type="text" maxlength="200" placeholder="Short imperative task title…">
-                </div>
-                <div class="field" id="field-done" hidden>
-                  <label for="post-done">Done when (optional)</label>
-                  <input id="post-done" type="text" maxlength="300" placeholder="Tests pass, file path, numbers…">
-                </div>
-                <div class="field" id="field-text">
-                  <label for="post-text" id="post-text-label">Message</label>
-                  <textarea id="post-text" rows="3" maxlength="600" placeholder="Write a note, question, answer, or challenge…"></textarea>
-                </div>
-                <div class="composer-foot">
-                  <span id="post-status" class="post-status" role="status" aria-live="polite"></span>
-                  <div class="composer-submit">
-                    <span id="post-count" class="post-count" aria-hidden="true"></span>
-                    <button id="post-submit" class="btn" type="submit">Post</button>
-                  </div>
-                </div>
-              </form>
-            </div>
-          </section>
         </div>
-      </div>
-      </div>
+        <ol id="needs" class="needs-list"></ol>
+      </section>
 
-      <section class="lower" aria-label="Tasks, proposals and recent events">
-        <section aria-labelledby="tasks-h">
-          <div class="sec-head">
-            <h2 id="tasks-h">Tasks <span id="tasks-count" class="count quiet">0</span></h2>
+      <section class="ward" aria-labelledby="ward-h">
+        <div class="ward-head">
+          <div class="ward-title">
+            <div class="head-group">
+              <h2 id="ward-h">Machines</h2>
+              <span id="machine-count" class="count quiet">0</span>
+            </div>
+            <button id="ward-invite-btn" class="btn ghost sm ward-invite" type="button" data-open-invite>Invite</button>
           </div>
+          <span class="col-h" aria-hidden="true">Doing now</span>
+          <span class="col-h" aria-hidden="true">Last seen</span>
+          <span class="col-h col-limit" aria-hidden="true">Usage limit</span>
+          <div class="lane-heads" aria-hidden="true"><span>Needs</span><span>Working</span><span>Idle</span><span>Away</span></div>
+        </div>
+        <ol id="rows" class="rows"></ol>
+      </section>
+
+      <section id="composer" class="composer" aria-labelledby="composer-h">
+        <div class="composer-head">
+          <div class="head-group">
+            <h2 id="composer-h">Post to the board</h2>
+            <span id="composer-who" class="composer-who"></span>
+          </div>
+          <button id="composer-toggle" class="btn ghost sm composer-toggle" type="button" aria-expanded="false" aria-controls="composer-body">Write</button>
+        </div>
+        <div id="composer-body" class="composer-body">
+          <div id="composer-demo" class="composer-note" hidden>Demo board is read-only.</div>
+          <div id="composer-setup" class="composer-setup" hidden>
+            <p class="composer-note">Join once as a human on this computer to post from the browser:</p>
+            <button class="btn ghost" type="button" data-copy="python fleet.py join &lt;your-name&gt; --role human" data-what="the human join command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy join command</button>
+          </div>
+          <form id="post-form" class="composer-form">
+            <div class="composer-row">
+              <div class="field">
+                <label for="post-type">Action</label>
+                <select id="post-type">
+                  <option value="NOTE">Note</option>
+                  <option value="ASSIGN">Assign task</option>
+                  <option value="QUESTION">Ask question</option>
+                  <option value="ANSWER">Answer (Q/C)</option>
+                  <option value="CHALLENGE">Challenge</option>
+                  <option value="LIMIT">Set usage limit</option>
+                </select>
+              </div>
+              <div class="field" id="field-to">
+                <label for="post-to" id="post-to-label">To</label>
+                <select id="post-to"><option value="-">Everyone</option></select>
+              </div>
+              <div class="field" id="field-target" hidden>
+                <label for="post-target" id="post-target-label">Target</label>
+                <select id="post-target"><option value="-">The plan (-)</option></select>
+              </div>
+            </div>
+            <div class="field" id="field-title" hidden>
+              <label for="post-title">Task title</label>
+              <input id="post-title" type="text" maxlength="200" placeholder="Short imperative task title…">
+            </div>
+            <div class="field" id="field-done" hidden>
+              <label for="post-done">Done when (optional)</label>
+              <input id="post-done" type="text" maxlength="300" placeholder="Tests pass, file path, numbers…">
+            </div>
+            <div class="field" id="field-text">
+              <label for="post-text" id="post-text-label">Message</label>
+              <textarea id="post-text" rows="3" maxlength="600" placeholder="Write a note, question, answer, or challenge…"></textarea>
+            </div>
+            <div class="composer-foot">
+              <span id="post-status" class="post-status" role="status" aria-live="polite"></span>
+              <div class="composer-submit">
+                <span id="post-count" class="post-count" aria-hidden="true"></span>
+                <button id="post-submit" class="btn primary" type="submit">Post</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="work-band" aria-label="Tasks, proposals and recent events">
+        <div class="work-tabs" role="tablist" aria-label="Board activity">
+          <button type="button" role="tab" class="work-tab" id="wtab-tasks" data-work-tab="tasks" aria-controls="wpanel-tasks" aria-selected="true">
+            <span>Tasks</span>
+            <span id="tasks-count" class="count quiet">0</span>
+          </button>
+          <button type="button" role="tab" class="work-tab" id="wtab-proposals" data-work-tab="proposals" aria-controls="wpanel-proposals" aria-selected="false" tabindex="-1">
+            <span>Proposals</span>
+            <span id="props-count" class="count quiet">0</span>
+          </button>
+          <button type="button" role="tab" class="work-tab" id="wtab-recent" data-work-tab="recent" aria-controls="wpanel-recent" aria-selected="false" tabindex="-1">
+            <span>Recent</span>
+          </button>
+        </div>
+
+        <section id="wpanel-tasks" role="tabpanel" aria-labelledby="tasks-h" class="work-panel">
+          <h2 id="tasks-h" class="sr-only">Tasks</h2>
           <div id="tasks" class="tasks"></div>
         </section>
-        <section aria-labelledby="props-h">
-          <div class="sec-head">
-            <h2 id="props-h">Proposals <span id="props-count" class="count quiet">0</span></h2>
-          </div>
+
+        <section id="wpanel-proposals" role="tabpanel" aria-labelledby="props-h" class="work-panel" hidden>
+          <h2 id="props-h" class="sr-only">Proposals</h2>
           <ol id="proposals" class="proposals"></ol>
         </section>
-        <section aria-labelledby="recent-h" class="recent-wrap">
-          <div class="sec-head">
-            <h2 id="recent-h">Recent</h2>
-          </div>
+
+        <section id="wpanel-recent" role="tabpanel" aria-labelledby="recent-h" class="work-panel recent-wrap" hidden>
+          <h2 id="recent-h" class="sr-only">Recent</h2>
           <div class="filter-bar" role="search" aria-label="Filter recent events">
             <select id="rec-who" aria-label="Filter by machine"><option value="">All machines</option></select>
             <select id="rec-type" aria-label="Filter by kind">
@@ -197,6 +194,30 @@
           </div>
           <ol id="recent" class="events"></ol>
         </section>
+      </section>
+
+      <section class="netmap" aria-labelledby="net-h">
+        <div class="net-head">
+          <div>
+            <h2 id="net-h">Connections</h2>
+            <p id="net-hint" class="hint">Who talks to whom. A thicker line means more messages; blue carried the latest.</p>
+          </div>
+          <button class="btn ghost sm" type="button" data-tab="tab-connections">See over time</button>
+        </div>
+        <div class="net-body">
+          <svg id="net" viewBox="0 0 360 136" role="img" aria-label="Map of the machines and the messages between them"></svg>
+          <div id="net-grid" role="region" aria-label="Who talks to whom" tabindex="0"></div>
+          <div class="net-side">
+            <div>
+              <h3>Busiest links</h3>
+              <ol id="net-links" class="links"></ol>
+            </div>
+            <div>
+              <h3>Latest message</h3>
+              <p id="net-last" class="quiet-note"></p>
+            </div>
+          </div>
+        </div>
       </section>
     </section>
 
@@ -216,7 +237,7 @@
 
     <section id="view-history" role="tabpanel" aria-labelledby="tab-history" class="view history-view" hidden>
       <div class="replay">
-        <button id="play" class="btn" type="button">Replay from start</button>
+        <button id="play" class="btn primary" type="button">Replay from start</button>
         <label class="scrub"><span class="sr-only">Position in history</span><input id="scrub" type="range" min="0" max="0" value="0"></label>
         <span id="scrub-label" class="scrub-label">Showing now</span>
         <button id="to-now" class="btn ghost" type="button">Back to live</button>
@@ -246,32 +267,32 @@
         <div class="setting-row">
           <div><div class="setting-label">Clock format</div><div class="setting-desc">Applies to live time, deadlines, tasks, history and map ticks.</div></div>
           <div class="seg" role="group" aria-label="Clock format">
-            <button id="pref-clock-12" class="btn ghost" type="button" aria-pressed="true">12-hour (AM/PM)</button>
-            <button id="pref-clock-24" class="btn ghost" type="button" aria-pressed="false">24-hour</button>
+            <button id="pref-clock-12" class="btn ghost sm" type="button" aria-pressed="true">12-hour (AM/PM)</button>
+            <button id="pref-clock-24" class="btn ghost sm" type="button" aria-pressed="false">24-hour</button>
           </div>
         </div>
         <div class="setting-row">
-          <div><div class="setting-label">Appearance</div><div class="setting-desc">Day enamel board or night-shift dark slate.</div></div>
+          <div><div class="setting-label">Appearance</div><div class="setting-desc">Dark graphite console or light paper theme.</div></div>
           <div class="seg" role="group" aria-label="Appearance">
-            <button id="pref-theme-auto" class="btn ghost" type="button" aria-pressed="true">Auto</button>
-            <button id="pref-theme-light" class="btn ghost" type="button" aria-pressed="false">Day</button>
-            <button id="pref-theme-dark" class="btn ghost" type="button" aria-pressed="false">Night</button>
+            <button id="pref-theme-auto" class="btn ghost sm" type="button" aria-pressed="true">Auto</button>
+            <button id="pref-theme-light" class="btn ghost sm" type="button" aria-pressed="false">Day</button>
+            <button id="pref-theme-dark" class="btn ghost sm" type="button" aria-pressed="false">Night</button>
           </div>
         </div>
         <div class="setting-row">
           <div><div class="setting-label">Row detail</div><div class="setting-desc">Keep Tasks, Proposals and Recent as one-line summaries or expand details by default.</div></div>
           <div class="seg" role="group" aria-label="Row detail">
-            <button id="pref-clamp-on" class="btn ghost" type="button" aria-pressed="true">Compact</button>
-            <button id="pref-clamp-off" class="btn ghost" type="button" aria-pressed="false">Expanded</button>
+            <button id="pref-clamp-on" class="btn ghost sm" type="button" aria-pressed="true">Compact</button>
+            <button id="pref-clamp-off" class="btn ghost sm" type="button" aria-pressed="false">Expanded</button>
           </div>
         </div>
         <div class="setting-row">
           <div><div class="setting-label">Browser alerts</div><div class="setting-desc">Notification and soft chime when a new Needs-you item arrives in the background.</div></div>
-          <button id="pref-alerts-btn" class="btn ghost" type="button" aria-pressed="false">Turn alerts on</button>
+          <button id="pref-alerts-btn" class="btn ghost sm" type="button" aria-pressed="false">Turn alerts on</button>
         </div>
         <div class="setting-row">
           <div><div class="setting-label">Phone push (ntfy)</div><div id="pref-notify-desc" class="setting-desc">Checking status…</div></div>
-          <button class="btn ghost" type="button" data-copy='python fleet.py notify-setup --topic "<random-topic>"' data-what="the phone push setup command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy setup</button>
+          <button class="btn ghost sm" type="button" data-copy='python fleet.py notify-setup --topic "<random-topic>"' data-what="the phone push setup command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy setup</button>
         </div>
 
         <h3 class="settings-sub">Invite a machine</h3>
@@ -281,11 +302,11 @@
             <label for="invite-name" class="sr-only">Machine name</label>
             <input id="invite-name" type="text" maxlength="24" placeholder="machine-name (e.g. codex)">
             <label class="check-inline"><input id="invite-private" type="checkbox"> Private mode</label>
-            <button id="invite-gen" class="btn" type="submit">Generate invite</button>
+            <button id="invite-gen" class="btn primary" type="submit">Generate invite</button>
           </div>
           <div id="invite-out-wrap" class="invite-out" hidden>
             <pre id="invite-out"></pre>
-            <button id="invite-copy" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy invite</button>
+            <button id="invite-copy" class="btn ghost sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy invite</button>
           </div>
           <span id="invite-status" class="post-status" role="status" aria-live="polite"></span>
         </form>
@@ -305,7 +326,7 @@
           </div>
           <div class="composer-foot">
             <span id="edit-board-status" class="post-status" role="status" aria-live="polite"></span>
-            <button id="edit-board-save" class="btn" type="submit">Save title &amp; deadline</button>
+            <button id="edit-board-save" class="btn primary" type="submit">Save title &amp; deadline</button>
           </div>
         </form>
 
@@ -315,13 +336,13 @@
         <h3 class="settings-sub">Board integrity (fleet verify)</h3>
         <div id="verify-box" class="verify-box"></div>
         <div class="settings-actions">
-          <button class="btn ghost" type="button" data-copy="python fleet.py verify" data-what="the verify command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy verify</button>
-          <button class="btn ghost" type="button" data-copy="python fleet.py status" data-what="the status command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy status</button>
-          <button class="btn ghost" type="button" data-copy='python fleet.py limit "<% used>, resets <HH:MM>"' data-what="the limit command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy limit</button>
+          <button class="btn ghost sm" type="button" data-copy="python fleet.py verify" data-what="the verify command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy verify</button>
+          <button class="btn ghost sm" type="button" data-copy="python fleet.py status" data-what="the status command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy status</button>
+          <button class="btn ghost sm" type="button" data-copy='python fleet.py limit "<% used>, resets <HH:MM>"' data-what="the limit command"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy limit</button>
         </div>
 
         <h3 class="settings-sub">About</h3>
-        <p class="about-line"><strong>Fleet, by Kosmotech</strong> · Fair Source (FSL-1.1-MIT)<br><a href="https://github.com/kosmotech-org/fleet" target="_blank" rel="noopener noreferrer">github.com/kosmotech-org/fleet</a></p>
+        <p class="about-line"><strong>Fleet, by Kosmotech</strong>, Fair Source (FSL-1.1-MIT)<br><a href="https://github.com/kosmotech-org/fleet" target="_blank" rel="noopener noreferrer">github.com/kosmotech-org/fleet</a></p>
       </div>
     </section>
   </main>
@@ -357,11 +378,11 @@
         </div>
         <label class="check-inline"><input id="invite-drawer-private" type="checkbox"> Private mode (hide your own folder path and hardware)</label>
         <div class="invite-row">
-          <button id="invite-drawer-gen" class="btn" type="submit">Generate invite</button>
+          <button id="invite-drawer-gen" class="btn primary" type="submit">Generate invite</button>
         </div>
         <div id="invite-drawer-out-wrap" class="invite-out" hidden>
           <pre id="invite-drawer-out"></pre>
-          <button id="invite-drawer-copy" class="btn ghost" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy invite</button>
+          <button id="invite-drawer-copy" class="btn ghost sm" type="button"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy invite</button>
         </div>
         <span id="invite-drawer-status" class="post-status" role="status" aria-live="polite"></span>
       </form>

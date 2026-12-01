@@ -1262,6 +1262,7 @@ document.addEventListener("click", async (e) => {
   }
   const op = e.target.closest("[data-open-prop]");
   if (op) {
+    selectWorkTab("proposals");
     const pid = op.dataset.openProp; expanded.add("prop:" + pid); render();
     $("#prop-item-" + pid)?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     return;
@@ -1324,9 +1325,32 @@ document.addEventListener("keydown", (e) => {
     }
   }
   if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
+    if ($("#view-history").hidden) selectWorkTab("recent");
     const q = !$("#view-history").hidden ? $("#hist-q") : $("#rec-q");
     if (q) { e.preventDefault(); q.focus(); }
   }
+});
+function selectWorkTab(name) {
+  for (const t of document.querySelectorAll(".work-tabs [role=tab]")) {
+    const on = t.dataset.workTab === name;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    const p = $("#" + t.getAttribute("aria-controls"));
+    if (p) p.hidden = !on;
+  }
+}
+document.querySelector(".work-tabs")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[role=tab]");
+  if (b && b.dataset.workTab) selectWorkTab(b.dataset.workTab);
+});
+document.querySelector(".work-tabs")?.addEventListener("keydown", (e) => {
+  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+  const tabs = [...document.querySelectorAll(".work-tabs [role=tab]")];
+  const k = tabs.indexOf(document.activeElement);
+  if (k < 0) return;
+  const n = tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+  n.focus();
+  if (n.dataset.workTab) selectWorkTab(n.dataset.workTab);
 });
 $("#composer-toggle")?.addEventListener("click", () => {
   const open = !$("#composer")?.classList.contains("open");
